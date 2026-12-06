@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohd Imran Portfolio</title>
+<meta name="description" content="Mohd Imran – MSc Smart & Sustainable Supply Chain Management, ICN Business School. Supply chain analytics portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal, confident, modern – a student who builds things
+   IDEA   an Indian block-printed textile meets a logistics route map: his family's trade and his field
+   PICTURE the journey drawn as one thick route with stations, a cargo container travelling along it
+   COLOUR indigo dye field, cotton ground, turmeric field, madder-red accent
+   TYPE   Unbounded (display) + Inter Tight (text)
+   LAYOUT full-screen slides that snap; dot navigation; phone stacks title, picture, content */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ec,#12121f);--ink:light-dark(#17172b,#f3efe6);--soft:light-dark(#55556e,#b9b6c9);--card:light-dark(#ffffff,#1c1c2e);--line:light-dark(#e6dccb,#2d2d44);--indigo:#262a8c;--indigo2:#1b1e6b;--turmeric:#f2b632;--madder:#d9412e;--pink:#ff7a6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Inter Tight",sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,52px)}
+a{color:inherit}
+.slide{position:relative;min-height:100svh;scroll-snap-align:start;padding:clamp(72px,9vh,110px) max(5vw,16px) clamp(48px,7vh,80px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.wrap{width:100%;max-width:1240px;margin:0 auto;position:relative;z-index:1}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .25s,background .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn:focus-visible,.dots a:focus-visible{outline:3px solid var(--turmeric);outline-offset:3px}
+.reveal{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal:not(.in){opacity:0;transform:translateY(34px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal:not(.in){opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px);color:#fff;mix-blend-mode:difference;pointer-events:none}
+.top b{font-family:Unbounded,sans-serif;font-size:15px;letter-spacing:-.01em;pointer-events:auto}
+.top span{font-size:14px;font-variant-numeric:tabular-nums}
+.dots{position:fixed;right:max(1.6vw,10px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:6px}
+.dots a{display:grid;place-items:center;width:28px;height:28px;border-radius:50%}
+.dots a i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--ink) 30%,transparent);transition:all .35s}
+.dots a.on i{background:var(--madder);height:26px;border-radius:6px}
+.bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--madder);z-index:30}
+.glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,color-mix(in srgb,var(--turmeric) 26%,transparent),transparent 65%);transform:translate(-50%,-50%);left:-500px;top:-500px;transition:left .15s linear,top .15s linear}
+@media(max-width:700px){.dots{display:none}}
+</style>
+<div class="bar" id="bar"></div>
+<div class="glow" id="glow"></div>
+<header class="top"><b>Mohd Imran</b><span id="count">1 of 6</span></header>
+<nav class="dots" id="dots" aria-label="Slides"></nav>
+
+<style>
+#hero{background:var(--indigo);color:#fff}
+#hero .lead{color:#d9dbff}
+.print{position:absolute;inset:-60px;opacity:.13;z-index:0;animation:drift 60s linear infinite}
+@keyframes drift{to{transform:translate(120px,120px)}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,36px)}
+.hello{font-size:16px;color:var(--turmeric);font-weight:600;margin:0 0 14px}
+.name{font-size:clamp(46px,8.4vw,104px);line-height:.95}
+.name em{font-style:normal;color:var(--pink);display:inline-block}
+.role{margin:18px 0 0;font-size:clamp(18px,1.9vw,23px);color:#fff;font-weight:500;max-width:40ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.b1{background:var(--turmeric);color:#17172b}
+.b1:hover{box-shadow:0 10px 30px rgba(242,182,50,.35)}
+.b2{border:2px solid rgba(255,255,255,.5);color:#fff}
+.b2:hover{background:rgba(255,255,255,.1)}
+.route{position:relative;height:clamp(260px,36vh,360px)}
+.route svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.route text{font:600 14px "Inter Tight",sans-serif;fill:#fff;paint-order:stroke;stroke:var(--indigo);stroke-width:5px}
+.route .sub{font-weight:400;fill:#c9ccff}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#c9ccff;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2}
+.hint i{width:2px;height:28px;background:linear-gradient(#fff,transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.char{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(.6em) rotate(6deg)}}
+</style>
+<section class="slide" id="hero" data-n="Intro">
+  <svg class="print" aria-hidden="true" width="100%" height="100%"><defs><pattern id="bp" width="120" height="120" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="2"><circle cx="60" cy="60" r="22"/><circle cx="60" cy="60" r="10"/><path d="M60 20v-14M60 100v14M20 60H6M100 60h14M32 32l-9-9M88 88l9 9M88 32l9-9M32 88l-9 9"/><circle cx="0" cy="0" r="8"/><circle cx="120" cy="0" r="8"/><circle cx="0" cy="120" r="8"/><circle cx="120" cy="120" r="8"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#bp)"/></svg>
+  <div class="wrap hgrid">
+    <div>
+      <p class="hello">Hello, I'm</p>
+      <h1 class="name" id="name"><span>Mohd</span> <em>Imran</em></h1>
+      <p class="role">MSc student in Smart &amp; Sustainable Supply Chain Management at ICN Business School, France. I turn supply chain data into decisions.</p>
+      <div class="ctas">
+        <a class="btn b1" href="#work">See my projects</a>
+        <a class="btn b2" href="https://github.com/mdimran-scm" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="route" aria-label="My route from India to France"><svg id="route"></svg></div>
+  </div>
+  <div class="hint" aria-hidden="true">Scroll<i></i></div>
+</section>
+
+<style>
+#about{background:var(--bg)}
+.agrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.agrid p{margin:18px 0 0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px;transition:transform .35s,border-color .35s}
+.stat:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--madder)}
+.stat b{display:block;font:700 clamp(34px,4vw,48px)/1 Unbounded,sans-serif;color:var(--indigo);white-space:nowrap}
+:root[data-theme=dark] .stat b{color:#a9b0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stat b{color:#a9b0ff}}
+.stat span{display:block;margin-top:8px;color:var(--soft);font-size:15px}
+.quote{margin-top:26px;padding:18px 20px;border-radius:18px;background:color-mix(in srgb,var(--turmeric) 22%,var(--bg));font-weight:500}
+@media(max-width:820px){.agrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide" id="about" data-n="About">
+  <div class="wrap agrid">
+    <div class="reveal">
+      <h2>From a family workshop to smart supply chains</h2>
+      <p class="lead">My family runs a furniture and textile business in India. Growing up around stock, suppliers and seasonal rushes showed me how much a business depends on getting the right product to the right place at the right time.</p>
+      <p class="lead">I studied Computer Applications, worked in supply chain operations, and moved to France for an MSc focused on smart and sustainable supply chains.</p>
+      <div class="quote">My goal: use data and sustainable logistics to modernise my family's business, and businesses like it.</div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b data-count="2025">2025</b><span>BCA graduate, Kakatiya University</span></div>
+      <div class="stat"><b data-count="1" data-suffix=" yr">1 yr</b><span>Supply chain operations, Whizzy Logistic Technologies</span></div>
+      <div class="stat"><b data-count="3">3</b><span>Supply chain analytics projects on GitHub</span></div>
+      <div class="stat"><b data-count="7.5" data-dec="1">7.5</b><span>IELTS overall band score</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#journey{background:var(--indigo2);color:#fff}
+#journey .lead{color:#c9ccff}
+.tl{list-style:none;margin:38px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--turmeric),var(--pink))}
+.tl li{position:relative;padding-top:48px}
+.tl li::before{content:"";position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--indigo2);border:6px solid var(--turmeric)}
+.tl li:last-child::before{border-color:var(--pink);animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,122,107,.6)}100%{box-shadow:0 0 0 18px rgba(255,122,107,0)}}
+.tl time{font-weight:700;color:var(--turmeric);white-space:nowrap}
+.tl li:last-child time{color:var(--pink)}
+.tl h3{font-size:19px;margin:8px 0 8px;line-height:1.2}
+.tl p{margin:0;color:#c9ccff;font-size:16px}
+@media(max-width:820px){.tl{grid-template-columns:minmax(0,1fr);gap:26px}.tl::before{left:11px;right:auto;top:0;bottom:0;width:6px;height:auto;background:linear-gradient(var(--turmeric),var(--pink))}.tl li{padding:0 0 0 48px}.tl li::before{top:0}}
+</style>
+<section class="slide" id="journey" data-n="Journey">
+  <div class="wrap">
+    <h2 class="reveal">My journey</h2>
+    <p class="lead reveal">Each stop added one more piece: technology, real operations, then strategy and sustainability.</p>
+    <ol class="tl">
+      <li class="reveal"><time>2025</time><h3>Bachelor of Computer Applications</h3><p>Kakatiya University, Telangana, India. Programming, databases and data handling.</p></li>
+      <li class="reveal"><time>Aug 2025 – Aug 2026</time><h3>Executive, Supply Chain Operations</h3><p>Whizzy Logistic Technologies Pvt Ltd, India. Day-to-day logistics and operations work.</p></li>
+      <li class="reveal"><time>2026 – now</time><h3>MSc Smart &amp; Sustainable SCM</h3><p>ICN Business School, France. Group projects in data management and in strategy &amp; innovation.</p></li>
+      <li class="reveal"><time>Next</time><h3>Internship in Paris / Île-de-France</h3><p>Looking for a role in supply chain, logistics or operations analytics.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+#work{background:var(--bg)}
+.whead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px;perspective:1000px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;text-decoration:none;transform-style:preserve-3d;transition:transform .2s,box-shadow .3s,border-color .3s}
+.card:hover{box-shadow:0 24px 50px -24px rgba(38,42,140,.45);border-color:var(--indigo)}
+.card .tag{font-size:14px;font-weight:600;color:var(--madder)}
+.card h3{font-size:21px;margin:8px 0 10px;line-height:1.15}
+.card p{margin:0;color:var(--soft);font-size:16px}
+.big{font:700 clamp(40px,4.4vw,56px)/1 Unbounded,sans-serif;margin:18px 0 4px;white-space:nowrap}
+.big small{font-size:.38em;font-weight:500;color:var(--soft)}
+.mini{display:grid;gap:8px;margin:16px 0 18px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;align-items:center;gap:10px;font-size:14px}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
+.fill{height:100%;border-radius:12px;background:#b7b3c6;width:var(--w);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.fill.hi{background:var(--indigo)}.fill.gr{background:#1f9d6b}
+.js .card:not(.in) .fill{width:0}
+.more{margin-top:auto;font-weight:600;color:var(--indigo);font-size:15px}
+:root[data-theme=dark] .more{color:#a9b0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .more{color:#a9b0ff}:root:not([data-theme=light]) .fill.hi{background:#7f88ff}}
+:root[data-theme=dark] .fill.hi{background:#7f88ff}
+.note{margin:18px 0 0;font-size:14px;color:var(--soft)}
+@media(max-width:980px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide" id="work" data-n="Projects">
+  <div class="wrap">
+    <div class="whead reveal">
+      <h2>Projects</h2>
+      <a class="btn b1" href="https://github.com/mdimran-scm" target="_blank" rel="noopener">All code on GitHub ↗</a>
+    </div>
+    <div class="cards">
+      <a class="card reveal" href="https://github.com/mdimran-scm/inventory-optimization" target="_blank" rel="noopener">
+        <span class="tag">Inventory</span>
+        <h3>Inventory optimisation for furniture &amp; textiles</h3>
+        <p>ABC-XYZ classification, EOQ, safety stock and reorder points for 40 products.</p>
+        <div class="big">−13%<small> stock cost</small></div>
+        <div class="mini">
+          <div class="row"><span>Monthly orders</span><div class="track"><div class="fill" style="--w:100%"></div></div><span>₹37.6L</span></div>
+          <div class="row"><span>EOQ policy</span><div class="track"><div class="fill hi" style="--w:86.6%"></div></div><span>₹32.6L</span></div>
+        </div>
+        <span class="more">View project →</span>
+      </a>
+      <a class="card reveal" href="https://github.com/mdimran-scm/demand-forecasting" target="_blank" rel="noopener">
+        <span class="tag">Forecasting</span>
+        <h3>Demand forecasting for home textiles</h3>
+        <p>Five methods coded from scratch, including Holt-Winters, tested on a 26-week hold-out.</p>
+        <div class="big">5.7%<small> error</small></div>
+        <div class="mini">
+          <div class="row"><span>Moving avg</span><div class="track"><div class="fill" style="--w:100%"></div></div><span>10.9%</span></div>
+          <div class="row"><span>Holt-Winters</span><div class="track"><div class="fill hi" style="--w:52.3%"></div></div><span>5.7%</span></div>
+        </div>
+        <span class="more">View project →</span>
+      </a>
+      <a class="card reveal" href="https://github.com/mdimran-scm/green-logistics" target="_blank" rel="noopener">
+        <span class="tag">Sustainability</span>
+        <h3>Green logistics: road vs rail</h3>
+        <p>Cost, CO2e and transit time for five sourcing lanes into Bengaluru.</p>
+        <div class="big">−58%<small> CO2e</small></div>
+        <div class="mini">
+          <div class="row"><span>All road</span><div class="track"><div class="fill" style="--w:100%"></div></div><span>118 t</span></div>
+          <div class="row"><span>Best mix</span><div class="track"><div class="fill gr" style="--w:42.2%"></div></div><span>50 t</span></div>
+        </div>
+        <span class="more">View project →</span>
+      </a>
+    </div>
+    <p class="note reveal">Practice projects built on simulated data; method, code and charts are on GitHub. Bedsheet error figures shown for forecasting.</p>
+  </div>
+</section>
+
+<style>
+#skills{background:var(--turmeric);color:#17172b}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.sk{background:rgba(255,255,255,.55);border-radius:24px;padding:22px}
+.sk h3{font-size:18px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#17172b;color:#fff;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:500;transition:transform .25s,background .25s}
+.chips span:hover{transform:translateY(-3px) rotate(-2deg);background:var(--madder)}
+.marquee{margin-top:34px;overflow:hidden;border-block:2px solid #17172b;padding:14px 0;white-space:nowrap}
+.marquee div{display:inline-block;font:700 clamp(22px,3vw,34px) Unbounded,sans-serif;animation:slide 26s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide" id="skills" data-n="Skills">
+  <div class="wrap">
+    <h2 class="reveal">Skills</h2>
+    <div class="sgrid">
+      <div class="sk reveal"><h3>Supply chain</h3><div class="chips"><span>Inventory management</span><span>Demand forecasting</span><span>Logistics &amp; transport</span><span>Sustainability (CO2e)</span><span>Operations</span></div></div>
+      <div class="sk reveal"><h3>Data &amp; tech</h3><div class="chips"><span>Python</span><span>pandas</span><span>NumPy</span><span>Matplotlib</span><span>Data analysis</span><span>Computer applications</span></div></div>
+      <div class="sk reveal"><h3>Creative &amp; languages</h3><div class="chips"><span>Video editing</span><span>Graphic design</span><span>Adobe Photoshop</span><span>Content creation</span><span>AI content creation</span><span>English (IELTS 7.5)</span><span>French (learning)</span></div></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div>Smart supply chains ✦ Sustainable logistics ✦ Data-driven decisions ✦ Inventory ✦ Forecasting ✦ Smart supply chains ✦ Sustainable logistics ✦ Data-driven decisions ✦ Inventory ✦ Forecasting ✦&nbsp;</div></div>
+</section>
+
+<style>
+#contact{background:var(--indigo);color:#fff;text-align:left}
+#contact h2{font-size:clamp(36px,6.4vw,84px);max-width:14ch}
+#contact .lead{color:#d9dbff;margin-top:18px}
+.mail{display:inline-block;margin-top:26px;font:700 clamp(20px,3.2vw,36px) Unbounded,sans-serif;color:var(--turmeric);text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(var(--pink),var(--pink)) 0 100%/0 4px no-repeat;transition:background-size .4s}
+.mail:hover{background-size:100% 4px}
+.foot{margin-top:56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#c9ccff;font-size:15px;border-top:1px solid rgba(255,255,255,.2);padding-top:20px}
+</style>
+<section class="slide" id="contact" data-n="Contact">
+  <svg class="print" aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#bp)"/></svg>
+  <div class="wrap">
+    <h2 class="reveal">Let's build better supply chains</h2>
+    <p class="lead reveal">Open to internships in supply chain, logistics and operations analytics in Paris, Île-de-France and across Europe.</p>
+    <a class="mail reveal" href="mailto:mdimranfr07@gmail.com">mdimranfr07@gmail.com</a>
+    <div class="ctas reveal">
+      <a class="btn b1" href="https://github.com/mdimran-scm" target="_blank" rel="noopener">GitHub: mdimran-scm ↗</a>
+    </div>
+    <div class="foot"><span>Mohd Imran · Paris, France</span><span>MSc Smart &amp; Sustainable SCM · ICN Business School</span></div>
+  </div>
+</section>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const slides=[...document.querySelectorAll('.slide')];
+const dots=document.getElementById('dots');
+dots.innerHTML=slides.map((s,i)=>`<a href="#${s.id}" aria-label="${s.dataset.n}"><i></i></a>`).join('');
+const dotLinks=[...dots.children];
+const count=document.getElementById('count');
+
+/* split name into animated letters */
+const nm=document.getElementById('name');
+if(!reduce){let d=0;nm.querySelectorAll('span,em').forEach(el=>{el.innerHTML=[...el.textContent].map(c=>`<span class="char" style="animation-delay:${(d++)*0.05}s">${c}</span>`).join('')})}
+
+/* active slide */
+const slideObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=slides.indexOf(e.target);dotLinks.forEach((a,j)=>a.classList.toggle('on',j===i));count.textContent=`${i+1} of ${slides.length}`}})},{threshold:.55});
+slides.forEach(s=>slideObs.observe(s));
+
+/* reveal + counters */
+const countUp=el=>{const t=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),suf=el.dataset.suffix||'';if(reduce)return;const from=t>1000?t-25:0;const t0=performance.now();const step=now=>{const p=Math.min(1,(now-t0)/1300),v=from+(t-from)*(1-(1-p)**3);el.textContent=v.toFixed(dec)+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const revObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(countUp);revObs.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=((i%4)*0.08)+'s';revObs.observe(el)});
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')),4000);
+
+/* progress bar + cursor glow */
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const glow=document.getElementById('glow');
+if(!reduce&&matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'})}
+
+/* 3D tilt on project cards */
+if(!reduce){document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});c.addEventListener('pointerleave',()=>{c.style.transform=''})})}
+
+/* keyboard slide navigation */
+addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key)===false)return;const y=scrollY+innerHeight*.4;let i=slides.findIndex(s=>s.offsetTop+s.offsetHeight>y);i=Math.max(0,Math.min(slides.length-1,i+(e.key==='ArrowDown'||e.key==='PageDown'?1:-1)));slides[i].scrollIntoView({behavior:reduce?'auto':'smooth'});e.preventDefault()});
+
+/* route map in hero, drawn at real pixel size */
+const stops=[{t:'Warangal',s:'Home, India'},{t:'Kakatiya University',s:'BCA 2025'},{t:'Whizzy Logistics',s:'Supply chain ops'},{t:'ICN Business School',s:'MSc, France'},{t:'Paris',s:'Next: internship'}];
+const svg=document.getElementById('route');
+const drawRoute=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const vertical=W<560;let pts;
+  if(vertical){const x0=22,x1=Math.min(W*.42,150);pts=stops.map((_,i)=>[i%2?x1:x0,18+i*(H-36)/(stops.length-1)])}
+  else{const y0=H*.72,y1=H*.28;pts=stops.map((_,i)=>[24+i*(W-48)/(stops.length-1),i%2?y1:y0])}
+  let d=`M${pts[0][0]},${pts[0][1]}`;
+  for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];if(vertical){const m=(b+e)/2;d+=` L${a},${m-Math.abs(c-a)/2} L${c},${m+Math.abs(c-a)/2} L${c},${e}`}else{const m=(a+c)/2;d+=` L${m-Math.abs(e-b)/2},${b} L${m+Math.abs(e-b)/2},${e} L${c},${e}`}}
+  const lab=pts.map(([x,y],i)=>{const last=i===pts.length-1;if(vertical){const lx=x+22;return `<text x="${lx}" y="${y-2}">${stops[i].t}</text><text class="sub" x="${lx}" y="${y+16}">${stops[i].s}</text>`}
+    const up=i%2===1,anchor=i===0?'start':last?'end':'middle',ty=up?y-40:y+38;return `<text x="${x}" y="${ty}" text-anchor="${anchor}">${stops[i].t}</text><text class="sub" x="${x}" y="${ty+18}" text-anchor="${anchor}">${stops[i].s}</text>`}).join('');
+  svg.innerHTML=`<path d="${d}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+  <path id="rp" d="${d}" fill="none" stroke="#f2b632" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  ${pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===pts.length-1?13:10}" fill="${i===pts.length-1?'#ff7a6b':'#262a8c'}" stroke="#fff" stroke-width="5"/>`).join('')}
+  <g id="box"><rect x="-17" y="-12" width="34" height="24" rx="4" fill="#d9412e" stroke="#fff" stroke-width="2.5"/><path d="M-8-8v16M0-8v16M8-8v16" stroke="#fff" stroke-width="2" opacity=".75"/></g>${lab}`;
+  const p=svg.querySelector('#rp'),L=p.getTotalLength(),box=svg.querySelector('#box');
+  if(reduce){const q=p.getPointAtLength(L);box.setAttribute('transform',`translate(${q.x},${q.y})`);return}
+  p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 2.6s cubic-bezier(.6,.1,.2,1)';p.style.strokeDashoffset=0;
+  const t0=performance.now();cancelAnimationFrame(svg._raf);
+  const move=now=>{const k=((now-t0)/9000)%1,e=k<.5?2*k*k:1-(-2*k+2)**2/2,q=p.getPointAtLength(e*L);box.setAttribute('transform',`translate(${q.x},${q.y})`);svg._raf=requestAnimationFrame(move)};svg._raf=requestAnimationFrame(move);
+};
+const routeObs=new ResizeObserver(()=>drawRoute());routeObs.observe(svg);
+}
+</script>
+</body>
+</html>
