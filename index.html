@@ -114,7 +114,7 @@ img{max-width:100%;display:block}
 @media(max-width:760px){.poster{padding-bottom:0}.port{position:relative;left:auto;top:auto;transform:none;margin:26px auto 0;width:min(62%,250px);animation:none}.seal{right:-30px;width:92px;height:92px}.s1{left:-34px}.s2{right:-40px}.s3{left:-30px}.under{justify-content:center}.l2{-webkit-text-stroke-width:1.5px}}
 </style>
 <section id="home" class="band">
-  <canvas id="net" aria-hidden="true"></canvas>
+  <canvas id="net" aria-hidden="true"></canvas><div class="leak" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div>
   <div class="wrap">
     <p class="hi">👋 My name is <b>Mohd Imran</b> and I'm looking for an internship to grow my career in supply chain</p>
     <h1 class="poster" id="poster"><span class="l1" id="l1">Supply Chain</span><span class="l2" id="l2">&amp; Data <span class="it">Analyst</span></span>
@@ -423,6 +423,49 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .btn.w{color:#08080a}
 #home{overflow:visible;overflow-x:clip}
 </style>
+<style>
+/* warm cinematic grade */
+:root{--bg:#0b0907;--card:#15110e;--line:#2a221c;--soft:#b3a89f;--grad:linear-gradient(90deg,#ffc061,#ff7a1a 50%,#e8361d);--peach:#2a170c;--sky:#231509;--mint:#1f1a0c;--butter:#2b1d08;--lilac:#21130f}
+body{background:radial-gradient(1100px 700px at 85% -10%,#3a1a07 0%,transparent 60%),radial-gradient(900px 700px at -10% 30%,#2a0f08 0%,transparent 60%),var(--bg);background-attachment:fixed}
+.aurora i:nth-child(1){background:#ff6a1a}.aurora i:nth-child(2){background:#b3260f}.aurora i:nth-child(3){background:#ffb347}
+.aurora i{opacity:.2}
+.cursor{background:radial-gradient(circle,rgba(255,122,26,.18),transparent 65%)}
+.leak{position:absolute;inset:-20% -10%;z-index:0;pointer-events:none;background:radial-gradient(40% 30% at 20% 30%,rgba(255,140,40,.28),transparent 70%),radial-gradient(35% 28% at 85% 70%,rgba(232,54,29,.25),transparent 70%);mix-blend-mode:screen;animation:leak 14s ease-in-out infinite alternate}
+@keyframes leak{0%{transform:translate(-4%,0) rotate(0)}100%{transform:translate(6%,4%) rotate(4deg)}}
+.vig{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.65) 100%)}
+.kick{color:#ff9a3d}.kick::before{background:#ff7a1a;box-shadow:0 0 12px #ff7a1a}
+.btn.main:hover{background:#ff7a1a;box-shadow:0 0 44px -6px rgba(255,122,26,.85)}
+.l2 .it{filter:drop-shadow(0 0 34px rgba(255,122,26,.45))}
+.l2{-webkit-text-stroke-color:#4a3c33}
+.arch{background:radial-gradient(circle at 25% 18%,#ffc061,transparent 45%),radial-gradient(circle at 85% 40%,#ff6a1a,transparent 50%),radial-gradient(circle at 35% 95%,#c2260f,transparent 55%),radial-gradient(circle at 90% 92%,#5a1d0a,transparent 50%),#1a110b;background-size:180% 180%;box-shadow:0 0 0 1px #ffffff1f,0 40px 120px -30px rgba(255,106,26,.65)}
+.mono{letter-spacing:.08em;padding-left:.08em;font-size:clamp(70px,8.6vw,124px);text-shadow:0 8px 30px rgba(60,15,0,.45)}
+.seal b{color:#ff7a1a;text-shadow:0 0 14px #ff7a1a}
+.say .wd{color:#2f2620}
+.say .wd.hl.lit{filter:drop-shadow(0 0 24px rgba(255,122,26,.4))}
+.tile:hover,.job:hover,.proj:hover,.sg:hover,.acard:hover{border-color:rgba(255,122,26,.55);box-shadow:0 0 0 1px rgba(255,122,26,.25),0 30px 80px -30px rgba(255,106,26,.45)}
+.job::after,.proj::after,.sg::after,.acard::after,.tile::after{background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,170,90,.09),transparent 60%)}
+.t-sum{background:linear-gradient(150deg,#1d1612,#100c0a)}
+.t-sum .lab{color:#ff9a3d}
+.t-goal{background:linear-gradient(140deg,#ffb347,#ff6a1a 55%,#c2260f)}
+.n1 b{color:#ffc061}.n2 b{color:#ff8a3d}.n3 b{color:#ff5a36}
+.edu div:first-child em{background:#2a170c;color:#ffa45c}.edu div:last-child em{background:#2b1d08;color:#ffc061}
+.j1 .when{background:#2a170c;color:#ffa45c}.j2 .when{background:#2b1d08;color:#ffc061}
+.job li::before{background-color:#2a170c;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%23ff8a3d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.a1{background:linear-gradient(160deg,#2a160a,#0f0b08);border-color:#4a2a14}
+.a2{background:linear-gradient(160deg,#2a0f0a,#0f0a08);border-color:#4a1d14}
+.a1 .figs b{color:#ffb347}.a2 .figs b{color:#ff6a4a}
+.proj .tag{background:#2a170c;color:#ffa45c}
+.res b{color:#ff7a1a;text-shadow:0 0 24px rgba(255,122,26,.4)}
+.mq span:nth-child(3n){background:#2a170c;color:#ffa45c}.mq span:nth-child(4n){background:#2b1d08;color:#ffc061}.mq span:nth-child(5n){background:#2a0f0a;color:#ff7a5a}
+.g1 h3 i,.g2 h3 i,.g3 h3 i,.g4 h3 i{background:#2a170c}
+.contact{background:linear-gradient(135deg,#ffb347 0%,#ff6a1a 45%,#c2260f 100%);box-shadow:0 40px 120px -40px rgba(255,106,26,.65)}
+.prog{background:var(--grad);box-shadow:0 0 12px #ff7a1a}
+.avail i{background:#2a170c}
+.shot{filter:sepia(.12) saturate(1.05)}
+.leak{inset:-15% -10% 0 -10%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.s1 i{background:#ffb347;color:#2a1405}.s2 i{background:#ff7a1a}.s3 i{background:#e8361d}
+.avail i::after{background:#ff9a3d}
+</style>
 <script>
 {
 document.documentElement.classList.add('js');
@@ -485,8 +528,8 @@ if(!reduce&&fine){
 const cv=document.getElementById('net'),cx2=cv.getContext('2d');let nodes=[],NW=0,NH=0;
 const setup=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);NW=r.width;NH=r.height;cv.width=NW*dpr;cv.height=NH*dpr;cx2.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(70,NW*NH/16000));nodes=Array.from({length:n},()=>({x:Math.random()*NW,y:Math.random()*NH,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+1,hub:Math.random()<.12}))};
 const frame=()=>{cx2.clearRect(0,0,NW,NH);for(const a of nodes){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>NW)a.vx*=-1;if(a.y<0||a.y>NH)a.vy*=-1}
-  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<140){cx2.strokeStyle=`rgba(255,${a.hub||b.hub?80:255},${a.hub||b.hub?110:255},${(1-d/140)*.35})`;cx2.lineWidth=1;cx2.beginPath();cx2.moveTo(a.x,a.y);cx2.lineTo(b.x,b.y);cx2.stroke()}}
-  for(const a of nodes){cx2.fillStyle=a.hub?'#ff2d55':'rgba(255,255,255,.7)';cx2.beginPath();cx2.arc(a.x,a.y,a.hub?a.r+1.5:a.r,0,7);cx2.fill()}
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<140){cx2.strokeStyle=`rgba(255,${a.hub||b.hub?140:220},${a.hub||b.hub?60:190},${(1-d/140)*.32})`;cx2.lineWidth=1;cx2.beginPath();cx2.moveTo(a.x,a.y);cx2.lineTo(b.x,b.y);cx2.stroke()}}
+  for(const a of nodes){cx2.fillStyle=a.hub?'#ff7a1a':'rgba(255,230,210,.65)';cx2.beginPath();cx2.arc(a.x,a.y,a.hub?a.r+1.5:a.r,0,7);cx2.fill()}
   if(!reduce)requestAnimationFrame(frame)};
 const netRO=new ResizeObserver(()=>{setup();if(reduce)frame()});netRO.observe(cv);if(!reduce)requestAnimationFrame(frame);
 
