@@ -119,7 +119,7 @@ img{max-width:100%;display:block}
     <p class="hi">Hi, my name is <b>Mohd Imran</b> and I'm looking for an internship to <span class="cur">grow</span> my career in supply chain</p>
     <h1 class="poster" id="poster"><span class="l1" id="l1">Supply Chain</span><span class="l2" id="l2">&amp; Data <span class="it">Analyst</span></span>
       <span class="port" id="arch">
-        <span class="arch"><span class="mono">MI</span></span>
+        <span class="ring r1"></span><span class="ring r2"></span><span class="arch"><span class="orb"></span><span class="mono">MI</span></span>
         <span class="seal" aria-hidden="true"><svg viewBox="0 0 112 112"><defs><path id="c" d="M56,56 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><text><textPath href="#c">OPEN TO INTERNSHIPS ✦ </textPath></text></svg><b>✦</b></span>
         <span class="stk s1"><i>XL</i>Excel</span>
         <span class="stk s2"><i>BI</i>Power BI</span>
@@ -530,6 +530,61 @@ h2{font-weight:800;letter-spacing:-.045em}
 
 @media(max-width:760px){.dots,.count{display:none}html{scroll-snap-type:none}section[data-n]{min-height:auto}}
 </style>
+<style>
+/* iOS CGI grade: restrained blue / indigo / cyan, iridescent orb logo */
+:root{--blue:#0a84ff;--indigo:#5e5ce6;--cyan:#64d2ff;--purple:#bf5af2;--ios:linear-gradient(100deg,#64d2ff 0%,#0a84ff 35%,#5e5ce6 70%,#bf5af2 100%)}
+body{background:radial-gradient(1000px 700px at 78% -5%,rgba(10,132,255,.16),transparent 60%),radial-gradient(900px 700px at 0% 40%,rgba(94,92,230,.12),transparent 60%),#050507!important}
+.smoke i:nth-child(1){background:radial-gradient(circle,rgba(10,132,255,.20),rgba(10,132,255,.06) 40%,transparent 68%)}
+.smoke i:nth-child(2){background:radial-gradient(circle,rgba(94,92,230,.20),rgba(94,92,230,.06) 40%,transparent 68%)}
+.smoke i:nth-child(3){background:radial-gradient(circle,rgba(100,210,255,.12),transparent 65%)}
+.smoke i:nth-child(4){background:radial-gradient(circle,rgba(170,170,190,.14),transparent 65%)}
+.it,.hi .cur,.say .wd.hl.lit,.contact h2 .it{background:linear-gradient(100deg,#64d2ff,#0a84ff 30%,#5e5ce6 55%,#bf5af2 75%,#64d2ff)!important;background-size:250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;color:transparent}
+.l2 .it{filter:drop-shadow(0 0 30px rgba(10,132,255,.35))!important}
+/* circular MI logo */
+.port{aspect-ratio:1/1!important;width:clamp(190px,20vw,290px)!important;transform:translate(-50%,-50%)!important}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-40%) scale(.8)}}
+.arch{border-radius:50%!important;background:#0b0b12!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -20px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.14),0 0 80px -10px rgba(10,132,255,.55),0 0 160px -30px rgba(94,92,230,.6)!important}
+.arch::before{content:"";position:absolute;inset:0;z-index:2;border-radius:50%;background:radial-gradient(circle at 32% 22%,rgba(255,255,255,.55),rgba(255,255,255,0) 32%),radial-gradient(circle at 70% 85%,rgba(255,255,255,.12),transparent 40%)!important;animation:none!important}
+.arch::after{z-index:3}
+.orb{position:absolute;inset:-25%;border-radius:50%;background:conic-gradient(from 0deg,#64d2ff,#0a84ff,#5e5ce6,#bf5af2,#ff375f,#5e5ce6,#0a84ff,#64d2ff);filter:blur(22px);opacity:.85;animation:orbspin 9s linear infinite}
+@keyframes orbspin{to{transform:rotate(1turn)}}
+.orb::after{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle,#0b0b12 0%,rgba(11,11,18,.6) 45%,transparent 75%)}
+.mono{z-index:4;background:linear-gradient(180deg,#ffffff,#dfe6ff 60%,#b9c4ff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 6px 20px rgba(10,40,120,.6))!important;font-size:clamp(64px,7.4vw,108px)!important}
+.ring{position:absolute;inset:-9%;border-radius:50%;border:1px solid rgba(100,210,255,.35);pointer-events:none;animation:ringpulse 3.6s ease-out infinite}
+.ring.r2{inset:-18%;border-color:rgba(94,92,230,.25);animation-delay:1.8s}
+@keyframes ringpulse{0%{transform:scale(.92);opacity:0}30%{opacity:1}100%{transform:scale(1.12);opacity:0}}
+.seal{right:-40px!important;bottom:-2%!important}
+.s1{left:-80px!important;top:8%!important}.s2{right:-90px!important;top:22%!important}.s3{left:-70px!important;bottom:12%!important}
+.stk i{background:linear-gradient(135deg,#64d2ff,#0a84ff)!important;color:#fff!important}
+.s2 i{background:linear-gradient(135deg,#5e5ce6,#bf5af2)!important}.s3 i{background:linear-gradient(135deg,#0a84ff,#5e5ce6)!important}
+.seal b{color:#64d2ff!important;-webkit-text-fill-color:#64d2ff;text-shadow:0 0 16px rgba(100,210,255,.9)!important}
+.avail i::after{background:#30d158!important;box-shadow:0 0 8px #30d158!important}
+.kick::before{background:var(--blue)!important;box-shadow:0 0 10px var(--blue)!important}
+.btn.main:hover{box-shadow:0 0 50px -8px rgba(10,132,255,.7)!important}
+.btn.soft:hover{border-color:rgba(100,210,255,.6)!important}
+.n1 b,.n2 b,.n3 b,.figs b,.res b{background:var(--ios)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;color:transparent!important}
+.tile::before,.job::before,.proj::before,.sg::before,.acard::before{background:conic-gradient(from var(--ang,0deg),transparent 0 68%,#64d2ff 78%,#0a84ff 85%,#5e5ce6 91%,transparent 97%)!important}
+.tile:hover,.job:hover,.proj:hover,.sg:hover,.acard:hover{box-shadow:0 30px 80px -30px rgba(0,0,0,.95),0 0 70px -30px rgba(10,132,255,.45)!important}
+.job::after,.proj::after,.sg::after,.acard::after,.tile::after{background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(100,160,255,.10),transparent 60%)!important}
+.t-goal{background:linear-gradient(140deg,#64d2ff,#0a84ff 45%,#5e5ce6)!important;color:#fff!important}
+.t-goal .lab{color:rgba(255,255,255,.85)!important}.t-goal p{color:#eef4ff!important}.t-goal .it{-webkit-text-fill-color:#fff!important;background:none!important}
+.j1 .when{color:#64d2ff!important;border-color:rgba(100,210,255,.35)!important;background:rgba(100,210,255,.06)!important}
+.j2 .when{color:#a5a3ff!important;border-color:rgba(94,92,230,.45)!important;background:rgba(94,92,230,.08)!important}
+.job li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%2364d2ff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
+.edu div:first-child em{color:#64d2ff!important}.edu div:last-child em{color:#a5a3ff!important}
+.proj .tag{color:#64d2ff!important;border-color:rgba(100,210,255,.3)!important}
+.a1{background:linear-gradient(160deg,rgba(10,132,255,.10),rgba(255,255,255,.02))!important}
+.a2{background:linear-gradient(160deg,rgba(94,92,230,.12),rgba(255,255,255,.02))!important}
+.chips span:hover{background:var(--ios)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 0 24px -6px rgba(10,132,255,.8)!important}
+.mq span:nth-child(3n){background:var(--ios)!important;color:#fff!important}.mq span:nth-child(4n){color:#64d2ff!important}
+.contact{background:radial-gradient(circle at 85% 0%,rgba(94,92,230,.35),transparent 55%),radial-gradient(circle at 5% 100%,rgba(10,132,255,.30),transparent 55%),rgba(255,255,255,.03)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 50px 140px -50px rgba(10,132,255,.45)!important}
+.prog{background:var(--ios)!important;box-shadow:0 0 12px rgba(10,132,255,.8)!important}
+.dots a.on i{background:var(--ios)!important}
+.count b{background:var(--ios);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.logo span{color:#0a84ff!important}
+.cursor{background:radial-gradient(circle,rgba(10,132,255,.12),transparent 65%)!important}
+@media(max-width:760px){.port{transform:none!important;width:min(60%,240px)!important}.s1{left:-30px!important}.s2{right:-34px!important}.s3{left:-26px!important}.seal{right:-24px!important}}
+</style>
 <script>
 {
 document.documentElement.classList.add('js');
@@ -593,8 +648,8 @@ const cv=document.getElementById('net'),g=cv.getContext('2d');let GW=0,GH=0,dots
 const mk=b=>({x:Math.random()*GW,y:Math.random()*GH,r:b?Math.random()*22+10:Math.random()*1.8+.4,vy:b?Math.random()*.08+.02:Math.random()*.45+.12,vx:(Math.random()-.5)*.2,a:Math.random()*6.28,tw:Math.random()*.015+.004,b});
 const setupG=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);GW=r.width;GH=r.height;cv.width=GW*dpr;cv.height=GH*dpr;g.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(120,GW*GH/8000));dots=[...Array.from({length:n},()=>mk(false)),...Array.from({length:10},()=>mk(true))]};
 const drawG=()=>{g.clearRect(0,0,GW,GH);for(const d of dots){d.y+=d.vy;d.x+=d.vx+Math.sin(d.a+=d.tw)*.3;if(d.y>GH+30){d.y=-30;d.x=Math.random()*GW}
-  if(d.b){const gr=g.createRadialGradient(d.x,d.y,0,d.x,d.y,d.r);gr.addColorStop(0,'rgba(220,220,228,.07)');gr.addColorStop(1,'rgba(220,220,228,0)');g.fillStyle=gr;g.beginPath();g.arc(d.x,d.y,d.r,0,7);g.fill()}
-  else{const al=.25+.35*Math.abs(Math.sin(d.a*2));g.fillStyle=`rgba(205,205,212,${al})`;g.beginPath();g.arc(d.x,d.y,d.r,0,7);g.fill()}}
+  if(d.b){const gr=g.createRadialGradient(d.x,d.y,0,d.x,d.y,d.r);gr.addColorStop(0,'rgba(100,170,255,.09)');gr.addColorStop(1,'rgba(100,170,255,0)');g.fillStyle=gr;g.beginPath();g.arc(d.x,d.y,d.r,0,7);g.fill()}
+  else{const al=.25+.35*Math.abs(Math.sin(d.a*2));g.fillStyle=`rgba(${190+Math.round(30*Math.sin(d.a))},${205},255,${al})`;g.beginPath();g.arc(d.x,d.y,d.r,0,7);g.fill()}}
   if(!reduce)requestAnimationFrame(drawG)};
 const gRO=new ResizeObserver(()=>{setupG();if(reduce)drawG()});gRO.observe(cv);if(!reduce)requestAnimationFrame(drawG);
 
